@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated hostel operator profile and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "defaultCurrency": { "type": "string", "enum": ["AMD", "USD", "IRR"] },
+        "exchangeRateToToman": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "defaultCurrency", "exchangeRateToToman", "createdAt", "updatedAt"]
+    },
+    "Hostel": {
+      "title": "Hostel",
+      "description": "A hostel branch or property managed by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameEn": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 240 },
+        "currency": { "type": "string", "enum": ["AMD", "USD", "IRR"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "currency", "createdAt", "updatedAt"]
+    },
+    "Person": {
+      "title": "Person",
+      "description": "Guest, staff member, or partner associated with a hostel.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostelId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["guest", "staff", "partner", "manager"] },
+        "phone": { "type": "string", "maxLength": 40 },
+        "roomOrBed": { "type": "string", "maxLength": 60 },
+        "checkInDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "hostelId", "fullName", "role", "checkInDate", "active", "createdAt", "updatedAt"]
+    },
+    "CatalogItem": {
+      "title": "CatalogItem",
+      "description": "Grocery, food, or supply item from Yerevan City or manual entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameFa": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "nameHy": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "enum": ["dairy", "meat", "produce", "bakery", "grains", "beverages", "snacks", "spices", "cleaning", "other"] },
+        "unit": { "type": "string", "enum": ["kg", "g", "liter", "ml", "pack", "piece", "bottle", "box"] },
+        "brand": { "type": "string", "maxLength": 80 },
+        "priceAmd": { "type": "number" },
+        "source": { "type": "string", "enum": ["yerevan_city", "manual", "live_inquiry"] },
+        "sourceUrl": { "type": "string", "maxLength": 300 },
+        "barcodeOrSku": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "lastPriceCheckedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "nameFa", "nameEn", "category", "unit", "priceAmd", "source", "lastPriceCheckedAt", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Hostel or food purchase expense with itemized breakdown.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostelId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["food", "groceries", "utilities", "rent", "supplies", "maintenance", "other"] },
+        "vendor": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "paidByPersonId": { "type": "string", "maxLength": 128 },
+        "paidByName": { "type": "string", "maxLength": 120 },
+        "totalAmountAmd": { "type": "number" },
+        "items": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "hostelId", "title", "category", "date", "totalAmountAmd", "items", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment or settlement recorded for a person or hostel expense.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostelId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "personId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "personName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "paymentType": { "type": "string", "enum": ["expense_reimbursement", "advance_deposit", "meal_settlement", "hostel_rent", "other"] },
+        "direction": { "type": "string", "enum": ["inflow", "outflow"] },
+        "amountAmd": { "type": "number" },
+        "method": { "type": "string", "enum": ["cash", "card", "bank_transfer", "crypto"] },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "referenceNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "hostelId", "personId", "personName", "paymentType", "direction", "amountAmd", "method", "date", "createdAt", "updatedAt"]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Tracks which person ate which meal on a specific Gregorian date.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostelId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "personId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "personName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "dishName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "costAmd": { "type": "number" },
+        "catalogItemIds": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "hostelId", "personId", "personName", "date", "mealType", "dishName", "costAmd", "catalogItemIds", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and currency preferences."
+    },
+    "/hostels/{hostelId}": {
+      "schema": { "$ref": "#/entities/Hostel" },
+      "description": "Hostels managed by the user."
+    },
+    "/people/{personId}": {
+      "schema": { "$ref": "#/entities/Person" },
+      "description": "Guests, staff, and partners linked to a hostel."
+    },
+    "/catalog_items/{itemId}": {
+      "schema": { "$ref": "#/entities/CatalogItem" },
+      "description": "Yerevan City grocery catalog and manually entered food items."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Food and hostel operating expenses with line items."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payments and settlements per person."
+    },
+    "/meal_logs/{mealLogId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "Per-person daily meal consumption logs."
+    }
+  }
+}

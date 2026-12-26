@@ -1,0 +1,6 @@
+{
+  "name": "HostelLedger | حسابداری هاستل و ایروان سیتی",
+  "description": "Online hostel accounting, food and meal expense tracking, live Yerevan City market rates, graphical analytics, and full invoicing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
